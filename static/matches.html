@@ -35,6 +35,11 @@
       box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       cursor: pointer;
+      border-left: 4px solid var(--tab-active-background);
+    }
+
+    .match-card.live {
+      border-left: 4px solid #f44336;
     }
 
     .match-card:hover {
@@ -42,12 +47,43 @@
       box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
     }
 
+    .match-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
     .match-sport {
       font-size: 12px;
       color: var(--text-placeholder);
       text-transform: uppercase;
       font-weight: 600;
-      margin-bottom: 8px;
+    }
+
+    .match-status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .match-status.live {
+      background: #f44336;
+      color: white;
+      animation: pulse 1.5s infinite;
+    }
+
+    .match-status.final {
+      background: var(--text-placeholder);
+      color: var(--background-color);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
     }
 
     .match-teams {
@@ -67,15 +103,21 @@
     .team-name {
       color: var(--text-primary);
       font-weight: 600;
+      flex: 1;
     }
 
     .team-score {
       color: var(--text-placeholder);
       font-size: 20px;
       font-weight: 800;
+      min-width: 40px;
+      text-align: right;
     }
 
-    .match-time {
+    .match-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       text-align: center;
       color: var(--text-placeholder);
       font-size: 12px;
@@ -84,15 +126,13 @@
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .match-live {
-      display: inline-block;
-      background: #f44336;
-      color: white;
-      padding: 2px 8px;
-      border-radius: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-top: 8px;
+    .match-date {
+      text-align: left;
+      flex: 1;
+    }
+
+    .match-time {
+      flex: 1;
     }
 
     .matches-filter {
