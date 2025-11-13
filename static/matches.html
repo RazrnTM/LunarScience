@@ -17,12 +17,60 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6840529569014734"
     crossorigin="anonymous"></script>
   <style>
+    .leagues-section {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      background: var(--background-nav);
+      -webkit-backdrop-filter: var(--backdrop-filter);
+      backdrop-filter: var(--backdrop-filter);
+      display: flex;
+      gap: 8px;
+      padding: 12px 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      z-index: 99;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .league-btn {
+      padding: 8px 16px;
+      background: var(--background-buttons);
+      color: var(--text-primary);
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .league-btn.active {
+      background: var(--tab-active-background);
+      box-shadow: 0 0 12px rgba(76, 175, 80, 0.6);
+    }
+
+    .league-btn:hover {
+      transform: scale(1.08);
+      background: var(--tab-active-background);
+    }
+
+    .league-btn i {
+      font-size: 14px;
+    }
+
     .matches-container {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 20px;
       padding: 20px;
-      margin-top: 120px;
+      margin-top: 200px;
       max-width: 1200px;
       margin-left: auto;
       margin-right: auto;
