@@ -99,44 +99,48 @@ app.get("/api/matches", async (req, res) => {
     const sport = req.query.sport || "all";
     const sortBy = req.query.sort || "status"; // status, date, team
 
+    // Helper to create date with specific time
+    const createDate = (daysOffset, hours, minutes) => {
+      const date = new Date();
+      date.setDate(date.getDate() + daysOffset);
+      date.setHours(hours, minutes, 0, 0);
+      return date;
+    };
+
     let allMatches = [];
 
-    // Comprehensive mock data with real scores and statuses
+    // Comprehensive mock data with realistic dates
     const mockMatches = [
-      // NFL
-      { sport: "NFL", teams: { away: "Buffalo Bills", home: "Kansas City Chiefs" }, scores: [24, 27], status: "Final", date: new Date(Date.now() - 3600000) },
-      { sport: "NFL", teams: { away: "San Francisco 49ers", home: "Detroit Lions" }, scores: [31, 28], status: "Final", date: new Date(Date.now() - 7200000) },
-      { sport: "NFL", teams: { away: "Philadelphia Eagles", home: "Dallas Cowboys" }, scores: [19, 21], status: "Live", date: new Date(Date.now() - 1800000) },
-      { sport: "NFL", teams: { away: "Baltimore Ravens", home: "Houston Texans" }, scores: [14, 17], status: "Live", date: new Date(Date.now() - 900000) },
-      { sport: "NFL", teams: { away: "Denver Broncos", home: "Las Vegas Raiders" }, scores: [16, 20], status: "Final", date: new Date(Date.now() - 10800000) },
+      // PAST GAMES (2-3 days ago) - FINAL
+      { sport: "NFL", teams: { away: "Buffalo Bills", home: "Kansas City Chiefs" }, scores: [24, 27], status: "Final", date: createDate(-3, 20, 0) },
+      { sport: "NFL", teams: { away: "Denver Broncos", home: "Las Vegas Raiders" }, scores: [16, 20], status: "Final", date: createDate(-2, 19, 30) },
+      { sport: "NBA", teams: { away: "Boston Celtics", home: "Los Angeles Lakers" }, scores: [112, 115], status: "Final", date: createDate(-3, 19, 30) },
+      { sport: "NBA", teams: { away: "Denver Nuggets", home: "Golden State Warriors" }, scores: [108, 111], status: "Final", date: createDate(-2, 20, 0) },
+      { sport: "MLB", teams: { away: "New York Yankees", home: "Boston Red Sox" }, scores: [6, 8], status: "Final", date: createDate(-3, 19, 0) },
+      { sport: "NHL", teams: { away: "Montreal Canadiens", home: "Toronto Maple Leafs" }, scores: [3, 4], status: "Final", date: createDate(-2, 19, 30) },
+      { sport: "SOCCER", teams: { away: "Manchester United", home: "Liverpool" }, scores: [2, 1], status: "Final", date: createDate(-3, 15, 0) },
 
-      // NBA
-      { sport: "NBA", teams: { away: "Boston Celtics", home: "Los Angeles Lakers" }, scores: [112, 115], status: "Final", date: new Date(Date.now() - 2700000) },
-      { sport: "NBA", teams: { away: "Denver Nuggets", home: "Golden State Warriors" }, scores: [108, 111], status: "Final", date: new Date(Date.now() - 5400000) },
-      { sport: "NBA", teams: { away: "Miami Heat", home: "New York Knicks" }, scores: [98, 105], status: "Live", date: new Date(Date.now() - 1200000) },
-      { sport: "NBA", teams: { away: "Chicago Bulls", home: "Phoenix Suns" }, scores: [102, 109], status: "Live", date: new Date(Date.now() - 2400000) },
-      { sport: "NBA", teams: { away: "Milwaukee Bucks", home: "Los Angeles Clippers" }, scores: [118, 120], status: "Final", date: new Date(Date.now() - 8100000) },
+      // TODAY - LIVE GAMES
+      { sport: "NFL", teams: { away: "Philadelphia Eagles", home: "Dallas Cowboys" }, scores: [19, 21], status: "Live", date: createDate(0, 13, 30) },
+      { sport: "NFL", teams: { away: "Baltimore Ravens", home: "Houston Texans" }, scores: [14, 17], status: "Live", date: createDate(0, 16, 0) },
+      { sport: "NBA", teams: { away: "Miami Heat", home: "New York Knicks" }, scores: [98, 105], status: "Live", date: createDate(0, 19, 0) },
+      { sport: "NBA", teams: { away: "Chicago Bulls", home: "Phoenix Suns" }, scores: [102, 109], status: "Live", date: createDate(0, 21, 30) },
+      { sport: "MLB", teams: { away: "Houston Astros", home: "Texas Rangers" }, scores: [3, 7], status: "Live", date: createDate(0, 13, 0) },
+      { sport: "MLB", teams: { away: "Chicago Cubs", home: "St. Louis Cardinals" }, scores: [2, 4], status: "Live", date: createDate(0, 15, 30) },
+      { sport: "NHL", teams: { away: "Colorado Avalanche", home: "Vegas Golden Knights" }, scores: [2, 5], status: "Live", date: createDate(0, 18, 0) },
+      { sport: "SOCCER", teams: { away: "Bayern Munich", home: "Borussia Dortmund" }, scores: [1, 1], status: "Live", date: createDate(0, 14, 0) },
 
-      // MLB
-      { sport: "MLB", teams: { away: "New York Yankees", home: "Boston Red Sox" }, scores: [6, 8], status: "Final", date: new Date(Date.now() - 3300000) },
-      { sport: "MLB", teams: { away: "Los Angeles Dodgers", home: "San Francisco Giants" }, scores: [4, 5], status: "Final", date: new Date(Date.now() - 6600000) },
-      { sport: "MLB", teams: { away: "Houston Astros", home: "Texas Rangers" }, scores: [3, 7], status: "Live", date: new Date(Date.now() - 1500000) },
-      { sport: "MLB", teams: { away: "Chicago Cubs", home: "St. Louis Cardinals" }, scores: [2, 4], status: "Live", date: new Date(Date.now() - 900000) },
-      { sport: "MLB", teams: { away: "Atlanta Braves", home: "Miami Marlins" }, scores: [5, 6], status: "Final", date: new Date(Date.now() - 9900000) },
-
-      // NHL
-      { sport: "NHL", teams: { away: "Montreal Canadiens", home: "Toronto Maple Leafs" }, scores: [3, 4], status: "Final", date: new Date(Date.now() - 3000000) },
-      { sport: "NHL", teams: { away: "New York Rangers", home: "Boston Bruins" }, scores: [2, 3], status: "Final", date: new Date(Date.now() - 6300000) },
-      { sport: "NHL", teams: { away: "Colorado Avalanche", home: "Vegas Golden Knights" }, scores: [2, 5], status: "Live", date: new Date(Date.now() - 1350000) },
-      { sport: "NHL", teams: { away: "Edmonton Oilers", home: "Calgary Flames" }, scores: [1, 3], status: "Live", date: new Date(Date.now() - 2700000) },
-      { sport: "NHL", teams: { away: "Tampa Bay Lightning", home: "Florida Panthers" }, scores: [4, 2], status: "Final", date: new Date(Date.now() - 9300000) },
-
-      // Soccer
-      { sport: "SOCCER", teams: { away: "Manchester United", home: "Liverpool" }, scores: [2, 1], status: "Final", date: new Date(Date.now() - 3600000) },
-      { sport: "SOCCER", teams: { away: "Real Madrid", home: "Barcelona" }, scores: [3, 2], status: "Final", date: new Date(Date.now() - 7200000) },
-      { sport: "SOCCER", teams: { away: "Bayern Munich", home: "Borussia Dortmund" }, scores: [1, 1], status: "Live", date: new Date(Date.now() - 1800000) },
-      { sport: "SOCCER", teams: { away: "Paris SG", home: "Marseille" }, scores: [2, 0], status: "Live", date: new Date(Date.now() - 900000) },
-      { sport: "SOCCER", teams: { away: "Chelsea", home: "Arsenal" }, scores: [2, 2], status: "Final", date: new Date(Date.now() - 10800000) }
+      // UPCOMING GAMES (Tomorrow and beyond) - No scores
+      { sport: "NFL", teams: { away: "San Francisco 49ers", home: "Detroit Lions" }, scores: [null, null], status: "Upcoming", date: createDate(1, 13, 0) },
+      { sport: "NFL", teams: { away: "Green Bay Packers", home: "Minnesota Vikings" }, scores: [null, null], status: "Upcoming", date: createDate(1, 20, 0) },
+      { sport: "NBA", teams: { away: "Milwaukee Bucks", home: "Los Angeles Clippers" }, scores: [null, null], status: "Upcoming", date: createDate(1, 19, 30) },
+      { sport: "NBA", teams: { away: "Toronto Raptors", home: "Brooklyn Nets" }, scores: [null, null], status: "Upcoming", date: createDate(2, 20, 0) },
+      { sport: "MLB", teams: { away: "Los Angeles Dodgers", home: "San Francisco Giants" }, scores: [null, null], status: "Upcoming", date: createDate(1, 12, 30) },
+      { sport: "MLB", teams: { away: "Atlanta Braves", home: "Miami Marlins" }, scores: [null, null], status: "Upcoming", date: createDate(2, 13, 0) },
+      { sport: "NHL", teams: { away: "New York Rangers", home: "Boston Bruins" }, scores: [null, null], status: "Upcoming", date: createDate(1, 19, 30) },
+      { sport: "NHL", teams: { away: "Edmonton Oilers", home: "Calgary Flames" }, scores: [null, null], status: "Upcoming", date: createDate(2, 20, 0) },
+      { sport: "SOCCER", teams: { away: "Real Madrid", home: "Barcelona" }, scores: [null, null], status: "Upcoming", date: createDate(1, 15, 30) },
+      { sport: "SOCCER", teams: { away: "Paris SG", home: "Marseille" }, scores: [null, null], status: "Upcoming", date: createDate(2, 16, 0) }
     ];
 
     // Format matches with all required fields
