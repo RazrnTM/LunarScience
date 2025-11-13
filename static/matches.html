@@ -445,28 +445,33 @@
         return;
       }
 
-      container.innerHTML = matches.map(match => `
-        <div class="match-card ${match.isLive ? 'live' : 'final'}">
-          <div class="match-header">
-            <div class="match-sport">${match.sport}</div>
-            <span class="match-status ${match.status.toLowerCase()}">${match.status}</span>
-          </div>
-          <div class="match-teams">
-            <div class="team">
-              <span class="team-name">${match.awayTeam}</span>
-              <span class="team-score">${match.awayScore}</span>
+      container.innerHTML = matches.map(match => {
+        const cardClass = match.status === 'Live' ? 'live' : match.status === 'Upcoming' ? 'upcoming' : 'final';
+        const showScores = match.homeScore !== null && match.awayScore !== null;
+
+        return `
+          <div class="match-card ${cardClass}">
+            <div class="match-header">
+              <div class="match-sport">${match.sport}</div>
+              <span class="match-status ${match.status.toLowerCase()}">${match.status}</span>
             </div>
-            <div class="team">
-              <span class="team-name">${match.homeTeam}</span>
-              <span class="team-score">${match.homeScore}</span>
+            <div class="match-teams">
+              <div class="team">
+                <span class="team-name">${match.awayTeam}</span>
+                ${showScores ? `<span class="team-score">${match.awayScore}</span>` : '<span class="team-score upcoming-score">--</span>'}
+              </div>
+              <div class="team">
+                <span class="team-name">${match.homeTeam}</span>
+                ${showScores ? `<span class="team-score">${match.homeScore}</span>` : '<span class="team-score upcoming-score">--</span>'}
+              </div>
+            </div>
+            <div class="match-footer">
+              <div class="match-date">${match.dateString}</div>
+              <div class="match-time">${match.time}</div>
             </div>
           </div>
-          <div class="match-footer">
-            <div class="match-date">${match.dateString}</div>
-            <div class="match-time">${match.time}</div>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function filterBySport(sport) {
