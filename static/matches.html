@@ -282,6 +282,38 @@
       color: var(--text-placeholder);
       padding: 40px;
       font-size: 18px;
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 768px) {
+      .leagues-section {
+        gap: 5px;
+        padding: 8px 10px;
+      }
+
+      .league-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .search-and-sort {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .search-container-matches {
+        min-width: 100%;
+        max-width: 100%;
+      }
+
+      .sort-controls {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .matches-container {
+        margin-top: 240px;
+      }
     }
   </style>
 </head>
