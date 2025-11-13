@@ -250,15 +250,11 @@
       `).join('');
     }
 
-    function filterBySort(sport) {
+    function filterBySport(sport) {
       currentFilter = sport;
       const filtered = sport === 'all' ? allMatches : allMatches.filter(m => m.sportKey === sport);
       renderMatches(filtered);
       updateFilterButtons(sport);
-    }
-
-    function filterBySort(sport) {
-      filterBySort(sport);
     }
 
     function updateFilterButtons(activeSport) {
