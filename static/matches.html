@@ -184,47 +184,70 @@
     }
 
     .matches-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      padding: 20px;
-      margin-top: 100px;
-      margin-bottom: 10px;
+      position: fixed;
+      top: 140px;
+      left: 0;
+      right: 0;
+      background: var(--background-color);
+      padding: 15px 20px;
+      z-index: 98;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .matches-filter {
+    .search-and-sort {
       display: flex;
-      gap: 10px;
+      gap: 20px;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
     }
 
-    .filter-btn {
-      padding: 8px 16px;
+    .search-container-matches {
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+      max-width: 400px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-placeholder);
+      pointer-events: none;
+    }
+
+    .team-search-input {
+      width: 100%;
+      padding: 10px 12px 10px 40px;
       background: var(--background-buttons);
       color: var(--text-primary);
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: 600;
+      border: 1px solid var(--text-placeholder);
+      border-radius: 8px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
       transition: all 0.3s ease;
     }
 
-    .filter-btn.active {
-      background: var(--tab-active-background);
-      box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+    .team-search-input::placeholder {
+      color: var(--text-placeholder);
     }
 
-    .filter-btn:hover {
-      transform: scale(1.05);
+    .team-search-input:focus {
+      outline: none;
+      background: var(--background-column);
+      border-color: var(--tab-active-background);
+      box-shadow: 0 0 12px rgba(76, 175, 80, 0.4);
     }
 
     .sort-controls {
       display: flex;
       align-items: center;
-      justify-content: center;
       gap: 10px;
-      flex-wrap: wrap;
+      white-space: nowrap;
     }
 
     .sort-controls label {
@@ -238,7 +261,7 @@
       background: var(--background-buttons);
       color: var(--text-primary);
       border: 1px solid var(--text-placeholder);
-      border-radius: 5px;
+      border-radius: 6px;
       cursor: pointer;
       font-weight: 600;
       font-family: "Inter", sans-serif;
