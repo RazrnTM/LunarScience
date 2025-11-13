@@ -159,68 +159,21 @@
 
     async function loadMatches() {
       try {
-        const matches = generateMockMatches();
-        allMatches = matches;
-        renderMatches(matches);
+        const response = await fetch('/api/matches');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const result = await response.json();
+        if (result.success && result.data) {
+          allMatches = result.data;
+          renderMatches(allMatches);
+        } else {
+          throw new Error('Invalid response format');
+        }
       } catch (error) {
         console.error('Error loading matches:', error);
         document.getElementById('matches-container').innerHTML = '<div class="no-matches">Unable to load live scores. Please try again later.</div>';
       }
-    }
-
-    function generateMockMatches() {
-      const sports = ['nfl', 'nba', 'mlb', 'nhl', 'soccer'];
-      const teams = {
-        nfl: [
-          { home: 'Kansas City Chiefs', away: 'Buffalo Bills' },
-          { home: 'San Francisco 49ers', away: 'Detroit Lions' },
-          { home: 'Baltimore Ravens', away: 'Houston Texans' },
-          { home: 'Dallas Cowboys', away: 'Philadelphia Eagles' }
-        ],
-        nba: [
-          { home: 'Los Angeles Lakers', away: 'Boston Celtics' },
-          { home: 'Denver Nuggets', away: 'Golden State Warriors' },
-          { home: 'Miami Heat', away: 'New York Knicks' },
-          { home: 'Phoenix Suns', away: 'Los Angeles Clippers' }
-        ],
-        mlb: [
-          { home: 'New York Yankees', away: 'Boston Red Sox' },
-          { home: 'Los Angeles Dodgers', away: 'San Francisco Giants' },
-          { home: 'Chicago Cubs', away: 'St. Louis Cardinals' },
-          { home: 'Houston Astros', away: 'Oakland Athletics' }
-        ],
-        nhl: [
-          { home: 'Toronto Maple Leafs', away: 'Montreal Canadiens' },
-          { home: 'New York Rangers', away: 'Boston Bruins' },
-          { home: 'Colorado Avalanche', away: 'Vegas Golden Knights' },
-          { home: 'Edmonton Oilers', away: 'Calgary Flames' }
-        ],
-        soccer: [
-          { home: 'Manchester United', away: 'Liverpool' },
-          { home: 'Real Madrid', away: 'Barcelona' },
-          { home: 'Bayern Munich', away: 'Borussia Dortmund' },
-          { home: 'PSG', away: 'Marseille' }
-        ]
-      };
-
-      const matches = [];
-      sports.forEach(sport => {
-        teams[sport].forEach((match, index) => {
-          matches.push({
-            id: `${sport}-${index}`,
-            sport: sport.toUpperCase(),
-            sportKey: sport,
-            homeTeam: match.home,
-            awayTeam: match.away,
-            homeScore: Math.floor(Math.random() * 5),
-            awayScore: Math.floor(Math.random() * 5),
-            isLive: Math.random() > 0.3,
-            time: new Date(Date.now() + Math.random() * 86400000).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
-          });
-        });
-      });
-
-      return matches.sort((a, b) => b.isLive - a.isLive);
     }
 
     function renderMatches(matches) {
