@@ -343,6 +343,7 @@
   <script>
     let currentFilter = 'all';
     let currentSort = 'status';
+    let currentSearchTerm = '';
     let allMatches = [];
 
     async function loadMatches() {
@@ -372,6 +373,15 @@
         filtered = filtered.filter(m => m.sportKey === currentFilter);
       }
 
+      // Apply team search filter
+      if (currentSearchTerm.trim() !== '') {
+        const searchLower = currentSearchTerm.toLowerCase();
+        filtered = filtered.filter(m =>
+          m.homeTeam.toLowerCase().includes(searchLower) ||
+          m.awayTeam.toLowerCase().includes(searchLower)
+        );
+      }
+
       // Apply sorting
       if (currentSort === 'date') {
         filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -388,6 +398,11 @@
       }
 
       renderMatches(filtered);
+    }
+
+    function searchTeams(searchTerm) {
+      currentSearchTerm = searchTerm;
+      applyFiltersAndSort();
     }
 
     function renderMatches(matches) {
