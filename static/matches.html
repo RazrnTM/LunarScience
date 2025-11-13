@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <link rel="shortcut icon" id="tab-favicon" href="favicon.png" />
+  <title id="t">Matches</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/assets/css/global.css?v=6" />
+  <link rel="stylesheet" href="/assets/css/container.css?v=2" />
+  <link rel="stylesheet" href="/assets/css/nav.css?v=01" />
+  <script src="/assets/js/index-3.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6840529569014734"
+    crossorigin="anonymous"></script>
+  <style>
+    .matches-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      margin-top: 120px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .match-card {
+      background: var(--background-column);
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .match-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .match-sport {
+      font-size: 12px;
+      color: var(--text-placeholder);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .match-teams {
+      margin: 10px 0;
+    }
+
+    .team {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 5px;
+    }
+
+    .team-name {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .team-score {
+      color: var(--text-placeholder);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .match-time {
+      text-align: center;
+      color: var(--text-placeholder);
+      font-size: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .match-live {
+      display: inline-block;
+      background: #f44336;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .matches-filter {
+      display: flex;
+      gap: 10px;
+      padding: 20px;
+      margin-top: 100px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      background: var(--background-buttons);
+      color: var(--text-primary);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--tab-active-background);
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+    }
+
+    .filter-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .no-matches {
+      text-align: center;
+      color: var(--text-placeholder);
+      padding: 40px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="f-nav"></div>
+  
+  <div class="matches-filter">
+    <button class="filter-btn active" onclick="filterBySport('all')">&#65;&#108;&#108;</button>
+    <button class="filter-btn" onclick="filterBySport('nfl')">&#78;&#70;&#76;</button>
+    <button class="filter-btn" onclick="filterBySport('nba')">&#78;&#66;&#65;</button>
+    <button class="filter-btn" onclick="filterBySort('mlb')">&#77;&#76;&#66;</button>
+    <button class="filter-btn" onclick="filterBySort('nhl')">&#78;&#72;&#76;</button>
+    <button class="filter-btn" onclick="filterBySort('soccer')">&#83;&#111;&#99;&#99;&#101;&#114;</button>
+  </div>
+
+  <div class="matches-container" id="matches-container">
+    <div class="no-matches">Loading live scores...</div>
+  </div>
+
+  <script src="./assets/mathematics/bundle.js?v=2025-04-15"></script>
+  <script src="./assets/mathematics/config.js?v=2025-04-15"></script>
+  <script src="/assets/js/m1.js"></script>
+
+  <script>
+    let currentFilter = 'all';
+    let allMatches = [];
+
+    async function loadMatches() {
+      try {
+        const matches = generateMockMatches();
+        allMatches = matches;
+        renderMatches(matches);
+      } catch (error) {
+        console.error('Error loading matches:', error);
+        document.getElementById('matches-container').innerHTML = '<div class="no-matches">Unable to load live scores. Please try again later.</div>';
+      }
+    }
+
+    function generateMockMatches() {
+      const sports = ['nfl', 'nba', 'mlb', 'nhl', 'soccer'];
+      const teams = {
+        nfl: [
+          { home: 'Kansas City Chiefs', away: 'Buffalo Bills' },
+          { home: 'San Francisco 49ers', away: 'Detroit Lions' },
+          { home: 'Baltimore Ravens', away: 'Houston Texans' },
+          { home: 'Dallas Cowboys', away: 'Philadelphia Eagles' }
+        ],
+        nba: [
+          { home: 'Los Angeles Lakers', away: 'Boston Celtics' },
+          { home: 'Denver Nuggets', away: 'Golden State Warriors' },
+          { home: 'Miami Heat', away: 'New York Knicks' },
+          { home: 'Phoenix Suns', away: 'Los Angeles Clippers' }
+        ],
+        mlb: [
+          { home: 'New York Yankees', away: 'Boston Red Sox' },
+          { home: 'Los Angeles Dodgers', away: 'San Francisco Giants' },
+          { home: 'Chicago Cubs', away: 'St. Louis Cardinals' },
+          { home: 'Houston Astros', away: 'Oakland Athletics' }
+        ],
+        nhl: [
+          { home: 'Toronto Maple Leafs', away: 'Montreal Canadiens' },
+          { home: 'New York Rangers', away: 'Boston Bruins' },
+          { home: 'Colorado Avalanche', away: 'Vegas Golden Knights' },
+          { home: 'Edmonton Oilers', away: 'Calgary Flames' }
+        ],
+        soccer: [
+          { home: 'Manchester United', away: 'Liverpool' },
+          { home: 'Real Madrid', away: 'Barcelona' },
+          { home: 'Bayern Munich', away: 'Borussia Dortmund' },
+          { home: 'PSG', away: 'Marseille' }
+        ]
+      };
+
+      const matches = [];
+      sports.forEach(sport => {
+        teams[sport].forEach((match, index) => {
+          matches.push({
+            id: `${sport}-${index}`,
+            sport: sport.toUpperCase(),
+            sportKey: sport,
+            homeTeam: match.home,
+            awayTeam: match.away,
+            homeScore: Math.floor(Math.random() * 5),
+            awayScore: Math.floor(Math.random() * 5),
+            isLive: Math.random() > 0.3,
+            time: new Date(Date.now() + Math.random() * 86400000).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+          });
+        });
+      });
+
+      return matches.sort((a, b) => b.isLive - a.isLive);
+    }
+
+    function renderMatches(matches) {
+      const container = document.getElementById('matches-container');
+      
+      if (matches.length === 0) {
+        container.innerHTML = '<div class="no-matches">No matches available in this category.</div>';
+        return;
+      }
+
+      container.innerHTML = matches.map(match => `
+        <div class="match-card">
+          <div class="match-sport">${match.sport}</div>
+          <div class="match-teams">
+            <div class="team">
+              <span class="team-name">${match.awayTeam}</span>
+              <span class="team-score">${match.awayScore}</span>
+            </div>
+            <div class="team">
+              <span class="team-name">${match.homeTeam}</span>
+              <span class="team-score">${match.homeScore}</span>
+            </div>
+          </div>
+          ${match.isLive ? '<div class="match-live">LIVE</div>' : ''}
+          <div class="match-time">${match.time}</div>
+        </div>
+      `).join('');
+    }
+
+    function filterBySort(sport) {
+      currentFilter = sport;
+      const filtered = sport === 'all' ? allMatches : allMatches.filter(m => m.sportKey === sport);
+      renderMatches(filtered);
+      updateFilterButtons(sport);
+    }
+
+    function filterBySort(sport) {
+      filterBySort(sport);
+    }
+
+    function updateFilterButtons(activeSport) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadMatches);
+  </script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WKJQ5QHQTJ"></script>
+  <!-- DO NOT REMOVE-->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+
+    gtag("config", "G-WKJQ5QHQTJ");
+  </script>
+  <!-- DO NOT REMOVE-->
+</body>
+
+</html>
