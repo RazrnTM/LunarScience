@@ -136,13 +136,24 @@
 <body>
   <div class="f-nav"></div>
   
-  <div class="matches-filter">
-    <button class="filter-btn active" onclick="filterBySport('all')">&#65;&#108;&#108;</button>
-    <button class="filter-btn" onclick="filterBySport('nfl')">&#78;&#70;&#76;</button>
-    <button class="filter-btn" onclick="filterBySport('nba')">&#78;&#66;&#65;</button>
-    <button class="filter-btn" onclick="filterBySport('mlb')">&#77;&#76;&#66;</button>
-    <button class="filter-btn" onclick="filterBySport('nhl')">&#78;&#72;&#76;</button>
-    <button class="filter-btn" onclick="filterBySport('soccer')">&#83;&#111;&#99;&#99;&#101;&#114;</button>
+  <div class="matches-controls">
+    <div class="matches-filter">
+      <button class="filter-btn active" onclick="filterBySport('all')">&#65;&#108;&#108;</button>
+      <button class="filter-btn" onclick="filterBySport('nfl')">&#78;&#70;&#76;</button>
+      <button class="filter-btn" onclick="filterBySport('nba')">&#78;&#66;&#65;</button>
+      <button class="filter-btn" onclick="filterBySport('mlb')">&#77;&#76;&#66;</button>
+      <button class="filter-btn" onclick="filterBySport('nhl')">&#78;&#72;&#76;</button>
+      <button class="filter-btn" onclick="filterBySport('soccer')">&#83;&#111;&#99;&#99;&#101;&#114;</button>
+    </div>
+    <div class="sort-controls">
+      <label for="sort-select">&#83;&#111;&#114;&#116; &#98;&#121;:</label>
+      <select id="sort-select" onchange="changeSortOrder(this.value)">
+        <option value="status">&#76;&#105;&#118;&#101; &#70;&#105;&#114;&#115;&#116;</option>
+        <option value="date">&#78;&#101;&#119;&#101;&#115;&#116; &#70;&#105;&#114;&#115;&#116;</option>
+        <option value="date-asc">&#79;&#108;&#100;&#101;&#115;&#116; &#70;&#105;&#114;&#115;&#116;</option>
+        <option value="team">&#84;&#101;&#97;&#109; &#78;&#97;&#109;&#101;</option>
+      </select>
+    </div>
   </div>
 
   <div class="matches-container" id="matches-container">
