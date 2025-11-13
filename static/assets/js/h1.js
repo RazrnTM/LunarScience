@@ -167,16 +167,16 @@ document.addEventListener("DOMContentLoaded", event => {
 });
 // Splash texts
 const SplashT = [
-  "Over 8 Million Users since 2023",
-  "Fastest growing proxy server",
-  "Made by xBubbo",
-  "Check out discord.gg/interstellar :)",
-  "Thanks for using the site",
-  "Follow us on Tiktok (@useinterstellar)",
-  "Subscribe to us on YouTube (@unblocking)",
-  "Subscribe to my Youtube (@xbubbo)",
+  "Welcome to Novaworks",
+  "Your ultimate proxy server",
+  "Unblock websites seamlessly",
+  "Check out our community",
+  "Thanks for using Novaworks",
+  "Fast and secure browsing",
   "Check out the settings page",
-  "Check out our Patreon (https://www.patreon.com/gointerstellar)",
+  "Stay anonymous online",
+  "Browse freely with Novaworks",
+  "Your privacy matters",
 ];
 
 let SplashI = Math.floor(Math.random() * SplashT.length);
