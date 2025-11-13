@@ -449,7 +449,7 @@
     }
 
     function updateFilterButtons(activeSport) {
-      document.querySelectorAll('.filter-btn').forEach((btn, idx) => {
+      document.querySelectorAll('.league-btn').forEach((btn, idx) => {
         const btnSport = ['all', 'nfl', 'nba', 'mlb', 'nhl', 'soccer'][idx];
         if (btnSport === activeSport) {
           btn.classList.add('active');
