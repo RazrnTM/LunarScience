@@ -211,10 +211,14 @@
     }
 
     function updateFilterButtons(activeSport) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.remove('active');
+      document.querySelectorAll('.filter-btn').forEach((btn, idx) => {
+        const btnSport = ['all', 'nfl', 'nba', 'mlb', 'nhl', 'soccer'][idx];
+        if (btnSport === activeSport) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
       });
-      event.target.classList.add('active');
     }
 
     document.addEventListener('DOMContentLoaded', loadMatches);
