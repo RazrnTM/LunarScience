@@ -1,0 +1,26 @@
+:root {
+   /* Background Variables */
+   --background-image: url("/./assets/media/background/full-main.png");
+   --backdrop-filter: blur(10px) brightness(75%);
+   --background-nav: rgba(20, 60, 30, 0.85);
+   --background-color: #1a3a2a;
+   --background-input: rgba(60, 120, 80, 0.4);
+   --background-column: #2a4a3a;
+   --background-settings: #34543e;
+   --background-buttons: #2e4e38;
+   --tab-active-background: #52b788;
+   --tab-inactive-background: ;
+   --slider-active-background: #52b788;
+   --slider-inactive-background: #2d6a4f;
+   --nav-image: url("/./assets/media/favicon/main.png");
+   /* Text Variables */
+   --text-primary: #d4f1d4;
+   --text-dark: #52b788;
+   --text-placeholder: #95d5b2;
+   /* Other Variables */
+   --save-button: #52b788;
+   --reset-button: #d62828;
+   --import-button: #2d6a4f;
+   --export-button: #52b788;
+   --tab-hover: #40916c;
+}
