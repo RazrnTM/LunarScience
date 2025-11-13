@@ -436,9 +436,13 @@
       } else if (currentSort === 'team') {
         filtered.sort((a, b) => a.homeTeam.localeCompare(b.homeTeam));
       } else {
-        // Default: Live first, then by date
+        // Default: Live first, then Upcoming, then Final by date
         filtered.sort((a, b) => {
-          if (a.isLive !== b.isLive) return b.isLive - a.isLive;
+          const statusOrder = { 'Live': 1, 'Upcoming': 2, 'Final': 3 };
+          const aOrder = statusOrder[a.status] || 3;
+          const bOrder = statusOrder[b.status] || 3;
+
+          if (aOrder !== bOrder) return aOrder - bOrder;
           return new Date(b.date) - new Date(a.date);
         });
       }
