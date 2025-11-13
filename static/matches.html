@@ -330,9 +330,13 @@
 
     function filterBySport(sport) {
       currentFilter = sport;
-      const filtered = sport === 'all' ? allMatches : allMatches.filter(m => m.sportKey === sport);
-      renderMatches(filtered);
       updateFilterButtons(sport);
+      applyFiltersAndSort();
+    }
+
+    function changeSortOrder(sortOption) {
+      currentSort = sortOption;
+      applyFiltersAndSort();
     }
 
     function updateFilterButtons(activeSport) {
