@@ -135,11 +135,18 @@
       flex: 1;
     }
 
+    .matches-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      padding: 20px;
+      margin-top: 100px;
+      margin-bottom: 10px;
+    }
+
     .matches-filter {
       display: flex;
       gap: 10px;
-      padding: 20px;
-      margin-top: 100px;
       justify-content: center;
       flex-wrap: wrap;
     }
@@ -162,6 +169,41 @@
 
     .filter-btn:hover {
       transform: scale(1.05);
+    }
+
+    .sort-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sort-controls label {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .sort-controls select {
+      padding: 8px 12px;
+      background: var(--background-buttons);
+      color: var(--text-primary);
+      border: 1px solid var(--text-placeholder);
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: "Inter", sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .sort-controls select:hover {
+      background: var(--tab-active-background);
+    }
+
+    .sort-controls select:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
     }
 
     .no-matches {
