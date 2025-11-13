@@ -271,15 +271,18 @@
 
     function renderMatches(matches) {
       const container = document.getElementById('matches-container');
-      
+
       if (matches.length === 0) {
         container.innerHTML = '<div class="no-matches">No matches available in this category.</div>';
         return;
       }
 
       container.innerHTML = matches.map(match => `
-        <div class="match-card">
-          <div class="match-sport">${match.sport}</div>
+        <div class="match-card ${match.isLive ? 'live' : 'final'}">
+          <div class="match-header">
+            <div class="match-sport">${match.sport}</div>
+            <span class="match-status ${match.status.toLowerCase()}">${match.status}</span>
+          </div>
           <div class="match-teams">
             <div class="team">
               <span class="team-name">${match.awayTeam}</span>
@@ -290,8 +293,10 @@
               <span class="team-score">${match.homeScore}</span>
             </div>
           </div>
-          ${match.isLive ? '<div class="match-live">LIVE</div>' : ''}
-          <div class="match-time">${match.time}</div>
+          <div class="match-footer">
+            <div class="match-date">${match.dateString}</div>
+            <div class="match-time">${match.time}</div>
+          </div>
         </div>
       `).join('');
     }
