@@ -93,7 +93,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "static")));
 app.use("/ca", cors({ origin: true }));
 
-// Sports API Endpoint - Using real API data
+// Sports API Endpoint - ESPN Live Data
 app.get("/api/matches", async (req, res) => {
   try {
     const sport = req.query.sport || "all";
@@ -101,96 +101,69 @@ app.get("/api/matches", async (req, res) => {
 
     let allMatches = [];
 
-    // Fetch real data from api-football.com (free tier)
-    try {
-      const footballResponse = await fetch("https://api.api-football.com/v3/fixtures?live=all&timezone=UTC", {
-        headers: {
-          "x-apisports-key": "6c17f2eeac0e0b77a7eb86efad218c7c"
+    // Fetch actual live games from ESPN for all sports
+    const espnSports = [
+      { key: "nfl", sportId: "football/nfl" },
+      { key: "nba", sportId: "basketball/nba" },
+      { key: "mlb", sportId: "baseball/mlb" },
+      { key: "nhl", sportId: "hockey/nhl" },
+      { key: "soccer", sportId: "soccer/usa.1" }
+    ];
+
+    for (const espnSport of espnSports) {
+      try {
+        const response = await fetch(`https://site.api.espn.com/v2/site/en/sports/${espnSport.sportId}/scoreboard`);
+
+        if (response.ok) {
+          const data = await response.json();
+
+          if (data.events && Array.isArray(data.events)) {
+            const events = data.events.map((event) => {
+              const eventDate = new Date(event.date);
+              const competitors = event.competitions[0]?.competitors || [];
+              const homeTeam = competitors.find(c => c.homeAway === "home");
+              const awayTeam = competitors.find(c => c.homeAway === "away");
+
+              const homeScore = homeTeam?.score !== undefined ? parseInt(homeTeam.score) : null;
+              const awayScore = awayTeam?.score !== undefined ? parseInt(awayTeam.score) : null;
+
+              const status = event.status?.type?.name || "Scheduled";
+              let matchStatus = "Upcoming";
+              if (status === "In Progress") matchStatus = "Live";
+              else if (status === "Final" || status === "Final/OT" || status === "Final/2OT") matchStatus = "Final";
+
+              return {
+                id: `${espnSport.key}-${event.id}`,
+                sport: espnSport.key.toUpperCase(),
+                sportKey: espnSport.key,
+                homeTeam: homeTeam?.team?.name || "Unknown",
+                awayTeam: awayTeam?.team?.name || "Unknown",
+                homeScore: homeScore,
+                awayScore: awayScore,
+                status: matchStatus,
+                isLive: matchStatus === "Live",
+                date: eventDate.toISOString(),
+                time: eventDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+                dateString: eventDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+              };
+            });
+
+            allMatches = allMatches.concat(events);
+          }
         }
-      }).catch(() => null);
-
-      if (footballResponse && footballResponse.ok) {
-        const footballData = await footballResponse.json();
-        if (footballData.response && Array.isArray(footballData.response)) {
-          allMatches = footballData.response.slice(0, 15).map((match, idx) => {
-            const fixtureDate = new Date(match.fixture.date);
-            const isLive = match.fixture.status.short === "1H" || match.fixture.status.short === "2H" || match.fixture.status.short === "ET";
-            const isFinished = match.fixture.status.short === "FT" || match.fixture.status.short === "AET" || match.fixture.status.short === "PEN";
-
-            let status = "Upcoming";
-            if (isLive) status = "Live";
-            else if (isFinished) status = "Final";
-
-            return {
-              id: `soccer-${match.fixture.id}`,
-              sport: "SOCCER",
-              sportKey: "soccer",
-              homeTeam: match.teams.home.name,
-              awayTeam: match.teams.away.name,
-              homeScore: match.goals.home !== null ? match.goals.home : null,
-              awayScore: match.goals.away !== null ? match.goals.away : null,
-              status: status,
-              isLive: isLive,
-              date: fixtureDate.toISOString(),
-              time: fixtureDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
-              dateString: fixtureDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-            };
-          });
-        }
+      } catch (error) {
+        console.error(`Error fetching ${espnSport.key}:`, error.message);
       }
-    } catch (error) {
-      console.error("Real API error:", error.message);
     }
 
-    // If real API failed or returned limited data, add fallback realistic data for other sports
-    if (allMatches.length < 10) {
-      const createDate = (daysOffset, hours, minutes) => {
-        const date = new Date();
-        date.setDate(date.getDate() + daysOffset);
-        date.setHours(hours, minutes, 0, 0);
-        return date;
-      };
-
-      const fallbackMatches = [
-        { sport: "NFL", teams: { away: "Philadelphia Eagles", home: "Dallas Cowboys" }, scores: [19, 21], status: "Live", date: createDate(0, 13, 30) },
-        { sport: "NFL", teams: { away: "Baltimore Ravens", home: "Houston Texans" }, scores: [14, 17], status: "Live", date: createDate(0, 16, 0) },
-        { sport: "NBA", teams: { away: "Miami Heat", home: "New York Knicks" }, scores: [98, 105], status: "Live", date: createDate(0, 19, 0) },
-        { sport: "NBA", teams: { away: "Chicago Bulls", home: "Phoenix Suns" }, scores: [102, 109], status: "Live", date: createDate(0, 21, 30) },
-        { sport: "MLB", teams: { away: "Houston Astros", home: "Texas Rangers" }, scores: [3, 7], status: "Live", date: createDate(0, 13, 0) },
-        { sport: "NHL", teams: { away: "Colorado Avalanche", home: "Vegas Golden Knights" }, scores: [2, 5], status: "Live", date: createDate(0, 18, 0) }
-      ];
-
-      const formattedFallback = fallbackMatches.map((match, idx) => {
-        const sportKey = match.sport.toLowerCase();
-        const matchDate = match.date;
-        const isLive = match.status === "Live";
-
-        let homeScore = match.scores[1];
-        let awayScore = match.scores[0];
-
-        if (isLive && homeScore !== null && awayScore !== null) {
-          const scoreVariation = Math.floor(Math.random() * 3);
-          if (scoreVariation === 1) homeScore += Math.floor(Math.random() * 2);
-          if (scoreVariation === 2) awayScore += Math.floor(Math.random() * 2);
-        }
-
-        return {
-          id: `${sportKey}-${idx}`,
-          sport: match.sport,
-          sportKey: sportKey,
-          homeTeam: match.teams.home,
-          awayTeam: match.teams.away,
-          homeScore: homeScore,
-          awayScore: awayScore,
-          status: match.status,
-          isLive: isLive,
-          date: matchDate.toISOString(),
-          time: matchDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
-          dateString: matchDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-        };
+    // If no live games found, return empty with note
+    if (allMatches.length === 0) {
+      return res.json({
+        success: true,
+        data: [],
+        message: "No live games currently. Check back when games are in progress.",
+        timestamp: new Date().toISOString()
       });
-
-      allMatches = allMatches.concat(formattedFallback);
     }
 
     // Filter by sport if requested
