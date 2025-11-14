@@ -514,9 +514,10 @@
       container.innerHTML = matches.map(match => {
         const cardClass = match.status === 'Live' ? 'live' : match.status === 'Upcoming' ? 'upcoming' : 'final';
         const showScores = match.homeScore !== null && match.awayScore !== null;
+        const updatedClass = match.scoreUpdated ? 'score-updated' : '';
 
         return `
-          <div class="match-card ${cardClass}">
+          <div class="match-card ${cardClass} ${updatedClass}">
             <div class="match-header">
               <div class="match-sport">${match.sport}</div>
               <span class="match-status ${match.status.toLowerCase()}">${match.status}</span>
