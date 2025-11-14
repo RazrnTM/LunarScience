@@ -193,41 +193,6 @@ app.get("/api/matches", async (req, res) => {
       allMatches = allMatches.concat(formattedFallback);
     }
 
-    // Format matches with all required fields
-    const formattedMatches = mockMatches.map((match, idx) => {
-      const sportKey = match.sport.toLowerCase();
-      const matchDate = match.date;
-      const isLive = match.status === "Live";
-
-      // For live matches, slightly vary the scores to simulate live updates
-      let homeScore = match.scores[1];
-      let awayScore = match.scores[0];
-
-      if (isLive && homeScore !== null && awayScore !== null) {
-        // Add 0-2 points randomly to simulate scoring during live games
-        const scoreVariation = Math.floor(Math.random() * 3);
-        if (scoreVariation === 1) homeScore += Math.floor(Math.random() * 2);
-        if (scoreVariation === 2) awayScore += Math.floor(Math.random() * 2);
-      }
-
-      return {
-        id: `${sportKey}-${idx}`,
-        sport: match.sport,
-        sportKey: sportKey,
-        homeTeam: match.teams.home,
-        awayTeam: match.teams.away,
-        homeScore: homeScore,
-        awayScore: awayScore,
-        status: match.status,
-        isLive: isLive,
-        date: matchDate.toISOString(),
-        time: matchDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
-        dateString: matchDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-      };
-    });
-
-    allMatches = formattedMatches;
-
     // Filter by sport if requested
     if (sport !== "all") {
       allMatches = allMatches.filter(m => m.sportKey === sport);
