@@ -391,6 +391,8 @@
     let currentSort = 'status';
     let currentSearchTerm = '';
     let allMatches = [];
+    let pollInterval = null;
+    const POLL_INTERVAL = 15000; // 15 seconds
 
     async function loadMatches() {
       try {
@@ -408,6 +410,52 @@
       } catch (error) {
         console.error('Error loading matches:', error);
         document.getElementById('matches-container').innerHTML = '<div class="no-matches">Unable to load live scores. Please try again later.</div>';
+      }
+    }
+
+    function startLivePolling() {
+      // Initial load
+      loadMatches();
+
+      // Poll for updates every 15 seconds
+      if (pollInterval) clearInterval(pollInterval);
+      pollInterval = setInterval(async () => {
+        try {
+          const response = await fetch('/api/matches?sort=' + currentSort);
+          if (!response.ok) return;
+          const result = await response.json();
+          if (result.success && result.data) {
+            // Update matches and re-render
+            const oldMatches = allMatches;
+            allMatches = result.data;
+
+            // Check for score changes and highlight them
+            highlightScoreChanges(oldMatches, allMatches);
+            applyFiltersAndSort();
+          }
+        } catch (error) {
+          console.error('Error polling matches:', error);
+        }
+      }, POLL_INTERVAL);
+    }
+
+    function highlightScoreChanges(oldMatches, newMatches) {
+      newMatches.forEach(newMatch => {
+        const oldMatch = oldMatches.find(m => m.id === newMatch.id);
+        if (oldMatch && (oldMatch.homeScore !== newMatch.homeScore || oldMatch.awayScore !== newMatch.awayScore)) {
+          // Mark this match as having a recent update
+          newMatch.scoreUpdated = true;
+          setTimeout(() => {
+            delete newMatch.scoreUpdated;
+          }, 2000);
+        }
+      });
+    }
+
+    function stopLivePolling() {
+      if (pollInterval) {
+        clearInterval(pollInterval);
+        pollInterval = null;
       }
     }
 
