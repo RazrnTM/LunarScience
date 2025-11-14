@@ -588,7 +588,11 @@
       });
     }
 
-    document.addEventListener('DOMContentLoaded', loadMatches);
+    // Initialize with live polling
+    document.addEventListener('DOMContentLoaded', startLivePolling);
+
+    // Stop polling when page is closed
+    window.addEventListener('beforeunload', stopLivePolling);
   </script>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WKJQ5QHQTJ"></script>
