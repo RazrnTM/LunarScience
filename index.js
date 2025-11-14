@@ -149,14 +149,25 @@ app.get("/api/matches", async (req, res) => {
       const matchDate = match.date;
       const isLive = match.status === "Live";
 
+      // For live matches, slightly vary the scores to simulate live updates
+      let homeScore = match.scores[1];
+      let awayScore = match.scores[0];
+
+      if (isLive && homeScore !== null && awayScore !== null) {
+        // Add 0-2 points randomly to simulate scoring during live games
+        const scoreVariation = Math.floor(Math.random() * 3);
+        if (scoreVariation === 1) homeScore += Math.floor(Math.random() * 2);
+        if (scoreVariation === 2) awayScore += Math.floor(Math.random() * 2);
+      }
+
       return {
         id: `${sportKey}-${idx}`,
         sport: match.sport,
         sportKey: sportKey,
         homeTeam: match.teams.home,
         awayTeam: match.teams.away,
-        homeScore: match.scores[1],
-        awayScore: match.scores[0],
+        homeScore: homeScore,
+        awayScore: awayScore,
         status: match.status,
         isLive: isLive,
         date: matchDate.toISOString(),
