@@ -1,35 +1,5 @@
-// Ads
 // settings.js
 document.addEventListener("DOMContentLoaded", () => {
-  function adChange(selectedValue) {
-    if (selectedValue === "default") {
-      localStorage.setItem("ads", "on");
-    } else if (selectedValue === "popups") {
-      localStorage.setItem("ads", "popups");
-    } else if (selectedValue === "off") {
-      localStorage.setItem("ads", "off");
-    }
-  }
-
-  const adTypeElement = document.getElementById("adType");
-
-  if (adTypeElement) {
-    adTypeElement.addEventListener("change", function () {
-      const selectedOption = this.value;
-      adChange(selectedOption);
-    });
-
-    const storedAd = localStorage.getItem("ads");
-    if (storedAd === "on") {
-      adTypeElement.value = "default";
-    } else if (storedAd === "popups") {
-      adTypeElement.value = "popups";
-    } else if (storedAd === "off") {
-      adTypeElement.value = "off";
-    } else {
-      adTypeElement.value = "default";
-    }
-  }
   // Makes the custom icon and name persistent
   const iconElement = document.getElementById("icon");
   const nameElement = document.getElementById("name");
@@ -244,57 +214,6 @@ switches.addEventListener("change", event => {
     window.localStorage.setItem("particles", "false");
   }
 });
-// AB Cloak
-function AB() {
-  let inFrame;
-
-  try {
-    inFrame = window !== top;
-  } catch (e) {
-    inFrame = true;
-  }
-
-  if (!inFrame && !navigator.userAgent.includes("Firefox")) {
-    const popup = open("about:blank", "_blank");
-    if (!popup || popup.closed) {
-      alert("Window blocked. Please allow popups for this site.");
-    } else {
-      const doc = popup.document;
-      const iframe = doc.createElement("iframe");
-      const style = iframe.style;
-      const link = doc.createElement("link");
-
-      const name = localStorage.getItem("name") || "My Drive - Google Drive";
-      const icon = localStorage.getItem("icon") || "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png";
-
-      doc.title = name;
-      link.rel = "icon";
-      link.href = icon;
-
-      iframe.src = location.href;
-      style.position = "fixed";
-      style.top = style.bottom = style.left = style.right = 0;
-      style.border = style.outline = "none";
-      style.width = style.height = "100%";
-
-      const pLink = localStorage.getItem(encodeURI("pLink")) || getRandomURL();
-      location.replace(pLink);
-
-      const script = doc.createElement("script");
-      script.textContent = `
-        window.onbeforeunload = function (event) {
-          const confirmationMessage = 'Leave Site?';
-          (event || window.event).returnValue = confirmationMessage;
-          return confirmationMessage;
-        };
-      `;
-      doc.head.appendChild(link);
-      doc.body.appendChild(iframe);
-      doc.head.appendChild(script);
-    }
-  }
-}
-
 function toggleAB() {
   ab = localStorage.getItem("ab");
   if (!ab) {
