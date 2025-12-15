@@ -186,7 +186,7 @@ function updateHeadSection(selectedValue) {
   const customName = localStorage.getItem("CustomName");
   const customIcon = localStorage.getItem("CustomIcon");
 
-  if (customName && customIcon) {
+  if (customName && customIcon && name && icon) {
     name.textContent = customName;
     icon.setAttribute("href", customIcon);
     localStorage.setItem("name", customName);
