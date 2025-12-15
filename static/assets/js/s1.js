@@ -207,21 +207,23 @@ document.addEventListener("DOMContentLoaded", () => {
 // Particles
 const switches = document.getElementById("2");
 
-if (window.localStorage.getItem("particles") !== "") {
-  if (window.localStorage.getItem("particles") === "true") {
-    switches.checked = true;
-  } else {
-    switches.checked = false;
+if (switches) {
+  if (window.localStorage.getItem("particles") !== "") {
+    if (window.localStorage.getItem("particles") === "true") {
+      switches.checked = true;
+    } else {
+      switches.checked = false;
+    }
   }
-}
 
-switches.addEventListener("change", event => {
-  if (event.currentTarget.checked) {
-    window.localStorage.setItem("particles", "true");
-  } else {
-    window.localStorage.setItem("particles", "false");
-  }
-});
+  switches.addEventListener("change", event => {
+    if (event.currentTarget.checked) {
+      window.localStorage.setItem("particles", "true");
+    } else {
+      window.localStorage.setItem("particles", "false");
+    }
+  });
+}
 function toggleAB() {
   ab = localStorage.getItem("ab");
   if (!ab) {
