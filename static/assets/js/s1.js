@@ -101,30 +101,38 @@ if (dropdown) {
 
 function saveIcon() {
   const iconElement = document.getElementById("icon");
-  const iconValue = iconElement.value;
-  console.log("saveIcon function called with icon value:", iconValue);
-  localStorage.setItem("icon", iconValue);
+  if (iconElement) {
+    const iconValue = iconElement.value;
+    console.log("saveIcon function called with icon value:", iconValue);
+    localStorage.setItem("icon", iconValue);
+  }
 }
 
 function saveName() {
   const nameElement = document.getElementById("name");
-  const nameValue = nameElement.value;
-  console.log("saveName function called with name value:", nameValue);
-  localStorage.setItem("name", nameValue);
+  if (nameElement) {
+    const nameValue = nameElement.value;
+    console.log("saveName function called with name value:", nameValue);
+    localStorage.setItem("name", nameValue);
+  }
 }
 
 function CustomIcon() {
   const iconElement = document.getElementById("icon");
-  const iconValue = iconElement.value;
-  console.log("saveIcon function called with icon value:", iconValue);
-  localStorage.setItem("CustomIcon", iconValue);
+  if (iconElement) {
+    const iconValue = iconElement.value;
+    console.log("saveIcon function called with icon value:", iconValue);
+    localStorage.setItem("CustomIcon", iconValue);
+  }
 }
 
 function CustomName() {
   const nameElement = document.getElementById("name");
-  const nameValue = nameElement.value;
-  console.log("saveName function called with name value:", nameValue);
-  localStorage.setItem("CustomName", nameValue);
+  if (nameElement) {
+    const nameValue = nameElement.value;
+    console.log("saveName function called with name value:", nameValue);
+    localStorage.setItem("CustomName", nameValue);
+  }
 }
 function ResetCustomCloak() {
   localStorage.removeItem("CustomName");
