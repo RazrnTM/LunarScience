@@ -253,6 +253,8 @@ function toggleAB() {
 }
 // Search Engine
 function EngineChange(dropdown) {
+  if (!dropdown) return;
+
   const selectedEngine = dropdown.value;
 
   const engineUrls = {
