@@ -164,7 +164,10 @@ document.addEventListener("DOMContentLoaded", event => {
   const icon = document.getElementById("tab-favicon");
   const name = document.getElementById("t");
   const selectedValue = localStorage.getItem("selectedOption") || "Default";
-  document.getElementById("dropdown").value = selectedValue;
+  const dropdownElement = document.getElementById("dropdown");
+  if (dropdownElement) {
+    dropdownElement.value = selectedValue;
+  }
   updateHeadSection(selectedValue);
 });
 
