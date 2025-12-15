@@ -9,6 +9,17 @@ try {
 if (!localStorage.getItem("ab")) localStorage.setItem("ab", true);
 // Particles - Christmas Theme
 document.addEventListener("DOMContentLoaded", event => {
+  // Set Christmas theme background
+  const style = document.createElement("style");
+  style.textContent = `
+    :root {
+      --bg-c: linear-gradient(135deg, #0a1f3e 0%, #1a2a4e 50%, #0d2a47 100%);
+    }
+    #particles-js {
+      background: linear-gradient(135deg, #0a1f3e 0%, #1a2a4e 50%, #0d2a47 100%) !important;
+    }
+  `;
+  document.head.appendChild(style);
   const particlesConfig = {
     particles: {
       number: {
