@@ -269,12 +269,15 @@ function EngineChange(dropdown) {
 }
 
 function SaveEngine() {
-  const customEngine = document.getElementById("engine-form").value;
-  if (customEngine.trim() !== "") {
-    localStorage.setItem("engine", customEngine);
-    localStorage.setItem("enginename", "Custom");
-  } else {
-    alert("Please enter a custom search engine value.");
+  const engineForm = document.getElementById("engine-form");
+  if (engineForm) {
+    const customEngine = engineForm.value;
+    if (customEngine.trim() !== "") {
+      localStorage.setItem("engine", customEngine);
+      localStorage.setItem("enginename", "Custom");
+    } else {
+      alert("Please enter a custom search engine value.");
+    }
   }
 }
 
