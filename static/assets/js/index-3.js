@@ -44,8 +44,11 @@ function processUrl(value, path) {
 
   sessionStorage.setItem("GoUrl", __uv$config.encodeUrl(url));
   const dy = localStorage.getItem("dy");
+  const scramjet = localStorage.getItem("scramjet");
 
-  if (dy === "true") {
+  if (scramjet === "true") {
+    window.location.href = `/scram/?url=${__uv$config.encodeUrl(url)}`;
+  } else if (dy === "true") {
     window.location.href = `/a/q/${__uv$config.encodeUrl(url)}`;
   } else if (path) {
     location.href = path;
