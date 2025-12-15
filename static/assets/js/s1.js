@@ -129,8 +129,10 @@ function CustomName() {
 function ResetCustomCloak() {
   localStorage.removeItem("CustomName");
   localStorage.removeItem("CustomIcon");
-  document.getElementById("icon").value = "";
-  document.getElementById("name").value = "";
+  const iconElem = document.getElementById("icon");
+  const nameElem = document.getElementById("name");
+  if (iconElem) iconElem.value = "";
+  if (nameElem) nameElem.value = "";
 }
 
 function redirectToMainDomain() {
