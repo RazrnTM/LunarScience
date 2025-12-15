@@ -271,7 +271,7 @@ function SaveEngine() {
 document.addEventListener("DOMContentLoaded", () => {
   const selectedEngineName = localStorage.getItem("enginename");
   const dropdown = document.getElementById("engine");
-  if (selectedEngineName) {
+  if (selectedEngineName && dropdown) {
     dropdown.value = selectedEngineName;
   }
 });
