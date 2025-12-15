@@ -9,8 +9,7 @@ try {
 if (!localStorage.getItem("ab")) localStorage.setItem("ab", true);
 // Particles
 document.addEventListener("DOMContentLoaded", event => {
-  if (window.localStorage.getItem("Particles") === "true") {
-    const particlesConfig = {
+  const particlesConfig = {
       particles: {
         number: {
           value: 200,
@@ -120,8 +119,7 @@ document.addEventListener("DOMContentLoaded", event => {
       },
       retina_detect: true,
     };
-    particlesJS("particles-js", particlesConfig);
-  }
+  particlesJS("particles-js", particlesConfig);
 });
 // Splash texts
 const SplashT = [
