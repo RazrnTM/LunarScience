@@ -174,6 +174,8 @@ document.addEventListener("DOMContentLoaded", event => {
 });
 
 function handleDropdownChange(selectElement) {
+  if (!selectElement) return;
+
   const selectedValue = selectElement.value;
   localStorage.removeItem("CustomName");
   localStorage.removeItem("CustomIcon");
