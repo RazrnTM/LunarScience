@@ -96,3 +96,160 @@ input {
    padding: 0;
    font-family: "Poppins", sans-serif;
 }
+
+.christmas-lights-container {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   pointer-events: none;
+   z-index: 1;
+}
+
+.christmas-light {
+   position: absolute;
+   width: 12px;
+   height: 12px;
+   border-radius: 50%;
+   box-shadow: 0 0 10px currentColor;
+   animation: twinkle 1.5s infinite;
+}
+
+@keyframes twinkle {
+   0%, 100% { opacity: 1; }
+   50% { opacity: 0.3; }
+}
+
+.light-red {
+   color: #dc143c;
+}
+
+.light-green {
+   color: #228b22;
+}
+
+.light-gold {
+   color: #ffd700;
+}
+
+.light-white {
+   color: #ffffff;
+}
+
+.santa-sleigh {
+   position: fixed;
+   top: 5%;
+   left: -150px;
+   width: 150px;
+   height: 100px;
+   z-index: 2;
+   animation: sleigh-fly 8s linear forwards;
+}
+
+@keyframes sleigh-fly {
+   0% {
+      left: -150px;
+      transform: scaleX(1);
+   }
+   100% {
+      left: 110%;
+      transform: scaleX(1);
+   }
+}
+
+.santa-container {
+   width: 100%;
+   height: 100%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   position: relative;
+}
+
+.santa-body {
+   width: 60px;
+   height: 40px;
+   background: #dc143c;
+   border-radius: 5px 5px 0 0;
+   position: relative;
+}
+
+.santa-head {
+   width: 30px;
+   height: 30px;
+   background: #f4a460;
+   border-radius: 50%;
+   position: absolute;
+   top: -25px;
+   left: 15px;
+   border: 2px solid white;
+}
+
+.santa-hat {
+   width: 35px;
+   height: 15px;
+   background: #dc143c;
+   border-radius: 3px 3px 0 0;
+   position: absolute;
+   top: -15px;
+   left: 12px;
+}
+
+.santa-hat::after {
+   content: '';
+   position: absolute;
+   width: 10px;
+   height: 10px;
+   background: white;
+   border-radius: 50%;
+   right: -8px;
+   top: -2px;
+}
+
+.reindeer {
+   width: 80px;
+   height: 30px;
+   position: absolute;
+   right: -90px;
+   top: 5px;
+}
+
+.reindeer-head {
+   width: 15px;
+   height: 15px;
+   background: #8b4513;
+   border-radius: 50%;
+   position: absolute;
+   top: 0;
+   left: 0;
+}
+
+.reindeer-antler {
+   width: 3px;
+   height: 10px;
+   background: #333;
+   position: absolute;
+   top: -8px;
+}
+
+.reindeer-antler-left {
+   left: 4px;
+   transform: rotate(-25deg);
+}
+
+.reindeer-antler-right {
+   left: 8px;
+   transform: rotate(25deg);
+}
+
+.sleigh {
+   width: 80px;
+   height: 25px;
+   background: #ffd700;
+   border-radius: 5px;
+   position: absolute;
+   left: 0;
+   top: 35px;
+   border: 2px solid #daa520;
+}
