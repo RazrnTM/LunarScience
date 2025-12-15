@@ -51,8 +51,10 @@ let eventKeyRaw = localStorage.getItem("eventKeyRaw") || "`";
 let pLink = localStorage.getItem("pLink") || "https://classroom.google.com/";
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("eventKeyInput").value = eventKeyRaw;
-  document.getElementById("linkInput").value = pLink;
+  const eventKeyInputElement = document.getElementById("eventKeyInput");
+  const linkInputElement = document.getElementById("linkInput");
+  if (eventKeyInputElement) eventKeyInputElement.value = eventKeyRaw;
+  if (linkInputElement) linkInputElement.value = pLink;
 
   const selectedOption = localStorage.getItem("selectedOption");
   if (selectedOption) {
@@ -61,14 +63,18 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 const eventKeyInput = document.getElementById("eventKeyInput");
-eventKeyInput.addEventListener("input", () => {
-  eventKey = eventKeyInput.value.split(",");
-});
+if (eventKeyInput) {
+  eventKeyInput.addEventListener("input", () => {
+    eventKey = eventKeyInput.value.split(",");
+  });
+}
 
 const linkInput = document.getElementById("linkInput");
-linkInput.addEventListener("input", () => {
-  pLink = linkInput.value;
-});
+if (linkInput) {
+  linkInput.addEventListener("input", () => {
+    pLink = linkInput.value;
+  });
+}
 
 function saveEventKey() {
   eventKey = eventKeyInput.value.split(",");
