@@ -20,9 +20,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (selectedValue === "uv") {
       localStorage.setItem("uv", "true");
       localStorage.setItem("dy", "false");
+      localStorage.setItem("scramjet", "false");
     } else if (selectedValue === "dy") {
       localStorage.setItem("uv", "false");
       localStorage.setItem("dy", "true");
+      localStorage.setItem("scramjet", "false");
+    } else if (selectedValue === "scramjet") {
+      localStorage.setItem("uv", "false");
+      localStorage.setItem("dy", "false");
+      localStorage.setItem("scramjet", "true");
     }
   }
 
@@ -35,10 +41,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const storedP = localStorage.getItem("uv");
-    if (storedP === "true") {
-      pChangeElement.value = "uv";
-    } else if (localStorage.getItem("dy") === "true" || localStorage.getItem("dy") === "auto") {
+    const storedDy = localStorage.getItem("dy");
+    const storedScramjet = localStorage.getItem("scramjet");
+
+    if (storedScramjet === "true") {
+      pChangeElement.value = "scramjet";
+    } else if (storedDy === "true" || storedDy === "auto") {
       pChangeElement.value = "dy";
+    } else if (storedP === "true") {
+      pChangeElement.value = "uv";
     } else {
       pChangeElement.value = "uv";
     }
