@@ -86,16 +86,17 @@ function saveEventKey() {
   window.location = window.location;
 }
 const dropdown = document.getElementById("dropdown");
-const options = dropdown.getElementsByTagName("option");
+if (dropdown) {
+  const options = dropdown.getElementsByTagName("option");
+  const sortedOptions = Array.from(options).sort((a, b) => a.textContent.localeCompare(b.textContent));
 
-const sortedOptions = Array.from(options).sort((a, b) => a.textContent.localeCompare(b.textContent));
+  while (dropdown.firstChild) {
+    dropdown.removeChild(dropdown.firstChild);
+  }
 
-while (dropdown.firstChild) {
-  dropdown.removeChild(dropdown.firstChild);
-}
-
-for (const option of sortedOptions) {
-  dropdown.appendChild(option);
+  for (const option of sortedOptions) {
+    dropdown.appendChild(option);
+  }
 }
 
 function saveIcon() {
