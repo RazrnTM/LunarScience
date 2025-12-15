@@ -186,22 +186,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const backgroundInput = document.getElementById("background-input");
   const resetButton = document.getElementById("reset-button");
 
-  saveButton.addEventListener("click", () => {
-    const imageURL = backgroundInput.value;
-    if (imageURL.trim() !== "") {
-      localStorage.setItem("backgroundImage", imageURL);
-      document.body.style.backgroundImage = `url('${imageURL}')`;
-      backgroundInput.value = "";
-    } else {
-      console.log("No image URL entered.");
-    }
-  });
+  if (saveButton) {
+    saveButton.addEventListener("click", () => {
+      const imageURL = backgroundInput.value;
+      if (imageURL.trim() !== "") {
+        localStorage.setItem("backgroundImage", imageURL);
+        document.body.style.backgroundImage = `url('${imageURL}')`;
+        backgroundInput.value = "";
+      } else {
+        console.log("No image URL entered.");
+      }
+    });
+  }
 
-  resetButton.addEventListener("click", () => {
-    localStorage.removeItem("backgroundImage");
-    document.body.style.backgroundImage = "url('default-background.jpg')";
-    window.location.reload();
-  });
+  if (resetButton) {
+    resetButton.addEventListener("click", () => {
+      localStorage.removeItem("backgroundImage");
+      document.body.style.backgroundImage = "url('default-background.jpg')";
+      window.location.reload();
+    });
+  }
 });
 
 // Particles
