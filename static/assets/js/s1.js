@@ -77,13 +77,15 @@ if (linkInput) {
 }
 
 function saveEventKey() {
-  eventKey = eventKeyInput.value.split(",");
-  eventKeyRaw = eventKeyInput.value;
-  localStorage.setItem("eventKey", JSON.stringify(eventKey));
-  localStorage.setItem("pLink", pLink);
-  localStorage.setItem("eventKeyRaw", eventKeyRaw);
-  // biome-ignore lint: idk
-  window.location = window.location;
+  if (eventKeyInput) {
+    eventKey = eventKeyInput.value.split(",");
+    eventKeyRaw = eventKeyInput.value;
+    localStorage.setItem("eventKey", JSON.stringify(eventKey));
+    localStorage.setItem("pLink", pLink);
+    localStorage.setItem("eventKeyRaw", eventKeyRaw);
+    // biome-ignore lint: idk
+    window.location = window.location;
+  }
 }
 const dropdown = document.getElementById("dropdown");
 if (dropdown) {
