@@ -1,45 +1,16 @@
-// Ads
 // settings.js
 document.addEventListener("DOMContentLoaded", () => {
-  function adChange(selectedValue) {
-    if (selectedValue === "default") {
-      localStorage.setItem("ads", "on");
-    } else if (selectedValue === "popups") {
-      localStorage.setItem("ads", "popups");
-    } else if (selectedValue === "off") {
-      localStorage.setItem("ads", "off");
-    }
-  }
-
-  const adTypeElement = document.getElementById("adType");
-
-  if (adTypeElement) {
-    adTypeElement.addEventListener("change", function () {
-      const selectedOption = this.value;
-      adChange(selectedOption);
-    });
-
-    const storedAd = localStorage.getItem("ads");
-    if (storedAd === "on") {
-      adTypeElement.value = "default";
-    } else if (storedAd === "popups") {
-      adTypeElement.value = "popups";
-    } else if (storedAd === "off") {
-      adTypeElement.value = "off";
-    } else {
-      adTypeElement.value = "default";
-    }
-  }
   // Makes the custom icon and name persistent
   const iconElement = document.getElementById("icon");
   const nameElement = document.getElementById("name");
   const customIcon = localStorage.getItem("CustomIcon");
   const customName = localStorage.getItem("CustomName");
-  iconElement.value = customIcon;
-  nameElement.value = customName;
+  if (iconElement) iconElement.value = customIcon;
+  if (nameElement) nameElement.value = customName;
 
-  if (localStorage.getItem("ab") === "true") {
-    document.getElementById("ab-settings-switch").checked = true;
+  const abSwitch = document.getElementById("ab-settings-switch");
+  if (abSwitch && localStorage.getItem("ab") === "true") {
+    abSwitch.checked = true;
   }
 });
 
@@ -49,9 +20,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (selectedValue === "uv") {
       localStorage.setItem("uv", "true");
       localStorage.setItem("dy", "false");
+      localStorage.setItem("scramjet", "false");
     } else if (selectedValue === "dy") {
       localStorage.setItem("uv", "false");
       localStorage.setItem("dy", "true");
+      localStorage.setItem("scramjet", "false");
+    } else if (selectedValue === "scramjet") {
+      localStorage.setItem("uv", "false");
+      localStorage.setItem("dy", "false");
+      localStorage.setItem("scramjet", "true");
     }
   }
 
@@ -64,10 +41,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const storedP = localStorage.getItem("uv");
-    if (storedP === "true") {
-      pChangeElement.value = "uv";
-    } else if (localStorage.getItem("dy") === "true" || localStorage.getItem("dy") === "auto") {
+    const storedDy = localStorage.getItem("dy");
+    const storedScramjet = localStorage.getItem("scramjet");
+
+    if (storedScramjet === "true") {
+      pChangeElement.value = "scramjet";
+    } else if (storedDy === "true" || storedDy === "auto") {
       pChangeElement.value = "dy";
+    } else if (storedP === "true") {
+      pChangeElement.value = "uv";
     } else {
       pChangeElement.value = "uv";
     }
@@ -80,8 +62,10 @@ let eventKeyRaw = localStorage.getItem("eventKeyRaw") || "`";
 let pLink = localStorage.getItem("pLink") || "https://classroom.google.com/";
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("eventKeyInput").value = eventKeyRaw;
-  document.getElementById("linkInput").value = pLink;
+  const eventKeyInputElement = document.getElementById("eventKeyInput");
+  const linkInputElement = document.getElementById("linkInput");
+  if (eventKeyInputElement) eventKeyInputElement.value = eventKeyRaw;
+  if (linkInputElement) linkInputElement.value = pLink;
 
   const selectedOption = localStorage.getItem("selectedOption");
   if (selectedOption) {
@@ -90,69 +74,86 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 const eventKeyInput = document.getElementById("eventKeyInput");
-eventKeyInput.addEventListener("input", () => {
-  eventKey = eventKeyInput.value.split(",");
-});
+if (eventKeyInput) {
+  eventKeyInput.addEventListener("input", () => {
+    eventKey = eventKeyInput.value.split(",");
+  });
+}
 
 const linkInput = document.getElementById("linkInput");
-linkInput.addEventListener("input", () => {
-  pLink = linkInput.value;
-});
+if (linkInput) {
+  linkInput.addEventListener("input", () => {
+    pLink = linkInput.value;
+  });
+}
 
 function saveEventKey() {
-  eventKey = eventKeyInput.value.split(",");
-  eventKeyRaw = eventKeyInput.value;
-  localStorage.setItem("eventKey", JSON.stringify(eventKey));
-  localStorage.setItem("pLink", pLink);
-  localStorage.setItem("eventKeyRaw", eventKeyRaw);
-  // biome-ignore lint: idk
-  window.location = window.location;
+  if (eventKeyInput) {
+    eventKey = eventKeyInput.value.split(",");
+    eventKeyRaw = eventKeyInput.value;
+    localStorage.setItem("eventKey", JSON.stringify(eventKey));
+    localStorage.setItem("pLink", pLink);
+    localStorage.setItem("eventKeyRaw", eventKeyRaw);
+    // biome-ignore lint: idk
+    window.location = window.location;
+  }
 }
 const dropdown = document.getElementById("dropdown");
-const options = dropdown.getElementsByTagName("option");
+if (dropdown) {
+  const options = dropdown.getElementsByTagName("option");
+  const sortedOptions = Array.from(options).sort((a, b) => a.textContent.localeCompare(b.textContent));
 
-const sortedOptions = Array.from(options).sort((a, b) => a.textContent.localeCompare(b.textContent));
+  while (dropdown.firstChild) {
+    dropdown.removeChild(dropdown.firstChild);
+  }
 
-while (dropdown.firstChild) {
-  dropdown.removeChild(dropdown.firstChild);
-}
-
-for (const option of sortedOptions) {
-  dropdown.appendChild(option);
+  for (const option of sortedOptions) {
+    dropdown.appendChild(option);
+  }
 }
 
 function saveIcon() {
   const iconElement = document.getElementById("icon");
-  const iconValue = iconElement.value;
-  console.log("saveIcon function called with icon value:", iconValue);
-  localStorage.setItem("icon", iconValue);
+  if (iconElement) {
+    const iconValue = iconElement.value;
+    console.log("saveIcon function called with icon value:", iconValue);
+    localStorage.setItem("icon", iconValue);
+  }
 }
 
 function saveName() {
   const nameElement = document.getElementById("name");
-  const nameValue = nameElement.value;
-  console.log("saveName function called with name value:", nameValue);
-  localStorage.setItem("name", nameValue);
+  if (nameElement) {
+    const nameValue = nameElement.value;
+    console.log("saveName function called with name value:", nameValue);
+    localStorage.setItem("name", nameValue);
+  }
 }
 
 function CustomIcon() {
   const iconElement = document.getElementById("icon");
-  const iconValue = iconElement.value;
-  console.log("saveIcon function called with icon value:", iconValue);
-  localStorage.setItem("CustomIcon", iconValue);
+  if (iconElement) {
+    const iconValue = iconElement.value;
+    console.log("saveIcon function called with icon value:", iconValue);
+    localStorage.setItem("CustomIcon", iconValue);
+  }
 }
 
 function CustomName() {
   const nameElement = document.getElementById("name");
-  const nameValue = nameElement.value;
-  console.log("saveName function called with name value:", nameValue);
-  localStorage.setItem("CustomName", nameValue);
+  if (nameElement) {
+    const nameValue = nameElement.value;
+    console.log("saveName function called with name value:", nameValue);
+    localStorage.setItem("CustomName", nameValue);
+  }
 }
 function ResetCustomCloak() {
   localStorage.removeItem("CustomName");
   localStorage.removeItem("CustomIcon");
-  document.getElementById("icon").value = "";
-  document.getElementById("name").value = "";
+  const iconElem = document.getElementById("icon");
+  const nameElem = document.getElementById("name");
+  if (iconElem) iconElem.value = "";
+  if (nameElem) nameElem.value = "";
 }
 
 function redirectToMainDomain() {
@@ -176,11 +177,16 @@ document.addEventListener("DOMContentLoaded", event => {
   const icon = document.getElementById("tab-favicon");
   const name = document.getElementById("t");
   const selectedValue = localStorage.getItem("selectedOption") || "Default";
-  document.getElementById("dropdown").value = selectedValue;
+  const dropdownElement = document.getElementById("dropdown");
+  if (dropdownElement) {
+    dropdownElement.value = selectedValue;
+  }
   updateHeadSection(selectedValue);
 });
 
 function handleDropdownChange(selectElement) {
+  if (!selectElement) return;
+
   const selectedValue = selectElement.value;
   localStorage.removeItem("CustomName");
   localStorage.removeItem("CustomIcon");
@@ -195,7 +201,7 @@ function updateHeadSection(selectedValue) {
   const customName = localStorage.getItem("CustomName");
   const customIcon = localStorage.getItem("CustomIcon");
 
-  if (customName && customIcon) {
+  if (customName && customIcon && name && icon) {
     name.textContent = customName;
     icon.setAttribute("href", customIcon);
     localStorage.setItem("name", customName);
@@ -208,93 +214,48 @@ document.addEventListener("DOMContentLoaded", () => {
   const backgroundInput = document.getElementById("background-input");
   const resetButton = document.getElementById("reset-button");
 
-  saveButton.addEventListener("click", () => {
-    const imageURL = backgroundInput.value;
-    if (imageURL.trim() !== "") {
-      localStorage.setItem("backgroundImage", imageURL);
-      document.body.style.backgroundImage = `url('${imageURL}')`;
-      backgroundInput.value = "";
-    } else {
-      console.log("No image URL entered.");
-    }
-  });
+  if (saveButton) {
+    saveButton.addEventListener("click", () => {
+      const imageURL = backgroundInput.value;
+      if (imageURL.trim() !== "") {
+        localStorage.setItem("backgroundImage", imageURL);
+        document.body.style.backgroundImage = `url('${imageURL}')`;
+        backgroundInput.value = "";
+      } else {
+        console.log("No image URL entered.");
+      }
+    });
+  }
 
-  resetButton.addEventListener("click", () => {
-    localStorage.removeItem("backgroundImage");
-    document.body.style.backgroundImage = "url('default-background.jpg')";
-    window.location.reload();
-  });
+  if (resetButton) {
+    resetButton.addEventListener("click", () => {
+      localStorage.removeItem("backgroundImage");
+      document.body.style.backgroundImage = "url('default-background.jpg')";
+      window.location.reload();
+    });
+  }
 });
 
 // Particles
 const switches = document.getElementById("2");
 
-if (window.localStorage.getItem("particles") !== "") {
-  if (window.localStorage.getItem("particles") === "true") {
-    switches.checked = true;
-  } else {
-    switches.checked = false;
-  }
-}
-
-switches.addEventListener("change", event => {
-  if (event.currentTarget.checked) {
-    window.localStorage.setItem("particles", "true");
-  } else {
-    window.localStorage.setItem("particles", "false");
-  }
-});
-// AB Cloak
-function AB() {
-  let inFrame;
-
-  try {
-    inFrame = window !== top;
-  } catch (e) {
-    inFrame = true;
-  }
-
-  if (!inFrame && !navigator.userAgent.includes("Firefox")) {
-    const popup = open("about:blank", "_blank");
-    if (!popup || popup.closed) {
-      alert("Window blocked. Please allow popups for this site.");
+if (switches) {
+  if (window.localStorage.getItem("particles") !== "") {
+    if (window.localStorage.getItem("particles") === "true") {
+      switches.checked = true;
     } else {
-      const doc = popup.document;
-      const iframe = doc.createElement("iframe");
-      const style = iframe.style;
-      const link = doc.createElement("link");
-
-      const name = localStorage.getItem("name") || "My Drive - Google Drive";
-      const icon = localStorage.getItem("icon") || "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png";
-
-      doc.title = name;
-      link.rel = "icon";
-      link.href = icon;
-
-      iframe.src = location.href;
-      style.position = "fixed";
-      style.top = style.bottom = style.left = style.right = 0;
-      style.border = style.outline = "none";
-      style.width = style.height = "100%";
-
-      const pLink = localStorage.getItem(encodeURI("pLink")) || getRandomURL();
-      location.replace(pLink);
-
-      const script = doc.createElement("script");
-      script.textContent = `
-        window.onbeforeunload = function (event) {
-          const confirmationMessage = 'Leave Site?';
-          (event || window.event).returnValue = confirmationMessage;
-          return confirmationMessage;
-        };
-      `;
-      doc.head.appendChild(link);
-      doc.body.appendChild(iframe);
-      doc.head.appendChild(script);
+      switches.checked = false;
     }
   }
-}
 
+  switches.addEventListener("change", event => {
+    if (event.currentTarget.checked) {
+      window.localStorage.setItem("particles", "true");
+    } else {
+      window.localStorage.setItem("particles", "false");
+    }
+  });
+}
 function toggleAB() {
   ab = localStorage.getItem("ab");
   if (!ab) {
@@ -307,6 +268,8 @@ function toggleAB() {
 }
 // Search Engine
 function EngineChange(dropdown) {
+  if (!dropdown) return;
+
   const selectedEngine = dropdown.value;
 
   const engineUrls = {
@@ -326,19 +289,22 @@ function EngineChange(dropdown) {
 }
 
 function SaveEngine() {
-  const customEngine = document.getElementById("engine-form").value;
-  if (customEngine.trim() !== "") {
-    localStorage.setItem("engine", customEngine);
-    localStorage.setItem("enginename", "Custom");
-  } else {
-    alert("Please enter a custom search engine value.");
+  const engineForm = document.getElementById("engine-form");
+  if (engineForm) {
+    const customEngine = engineForm.value;
+    if (customEngine.trim() !== "") {
+      localStorage.setItem("engine", customEngine);
+      localStorage.setItem("enginename", "Custom");
+    } else {
+      alert("Please enter a custom search engine value.");
+    }
   }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   const selectedEngineName = localStorage.getItem("enginename");
   const dropdown = document.getElementById("engine");
-  if (selectedEngineName) {
+  if (selectedEngineName && dropdown) {
     dropdown.value = selectedEngineName;
   }
 });

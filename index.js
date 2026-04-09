@@ -93,12 +93,149 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "static")));
 app.use("/ca", cors({ origin: true }));
 
+// Sports API Endpoint - ESPN Live, Final, and Upcoming Data
+app.get("/api/matches", async (req, res) => {
+  try {
+    const sport = req.query.sport || "all";
+    const sortBy = req.query.sort || "status";
+
+    let allMatches = [];
+
+    // Fetch real games from ESPN for all sports (live, final, and upcoming)
+    const espnSports = [
+      { key: "nfl", sportId: "football/nfl" },
+      { key: "nba", sportId: "basketball/nba" },
+      { key: "mlb", sportId: "baseball/mlb" },
+      { key: "nhl", sportId: "hockey/nhl" },
+      { key: "soccer", sportId: "soccer/usa.1" }
+    ];
+
+    for (const espnSport of espnSports) {
+      try {
+        // Fetch scoreboard which includes live, final, and upcoming games
+        const response = await fetch(`https://site.api.espn.com/v2/site/en/sports/${espnSport.sportId}/scoreboard`);
+
+        if (response.ok) {
+          const data = await response.json();
+
+          if (data.events && Array.isArray(data.events)) {
+            const events = data.events
+              .filter(event => {
+                // Filter to show only:
+                // - Live games (In Progress)
+                // - Final games (completed in last 24 hours)
+                // - Upcoming games (scheduled for today or tomorrow)
+                const eventDate = new Date(event.date);
+                const now = new Date();
+                const dayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+                const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+
+                const status = event.status?.type?.name || "Scheduled";
+                const isLive = status === "In Progress";
+                const isFinal = status === "Final" || status === "Final/OT" || status === "Final/2OT" || status === "Final/SO";
+                const isUpcoming = status === "Scheduled";
+
+                // Include if: live, or final within 24 hours, or upcoming within 24 hours
+                if (isLive) return true;
+                if (isFinal && eventDate >= dayAgo) return true;
+                if (isUpcoming && eventDate <= tomorrow) return true;
+
+                return false;
+              })
+              .map((event) => {
+                const eventDate = new Date(event.date);
+                const competitors = event.competitions[0]?.competitors || [];
+                const homeTeam = competitors.find(c => c.homeAway === "home");
+                const awayTeam = competitors.find(c => c.homeAway === "away");
+
+                const homeScore = homeTeam?.score !== undefined ? parseInt(homeTeam.score) : null;
+                const awayScore = awayTeam?.score !== undefined ? parseInt(awayTeam.score) : null;
+
+                const status = event.status?.type?.name || "Scheduled";
+                let matchStatus = "Upcoming";
+                if (status === "In Progress") matchStatus = "Live";
+                else if (status === "Final" || status === "Final/OT" || status === "Final/2OT" || status === "Final/SO") matchStatus = "Final";
+
+                return {
+                  id: `${espnSport.key}-${event.id}`,
+                  sport: espnSport.key.toUpperCase(),
+                  sportKey: espnSport.key,
+                  homeTeam: homeTeam?.team?.name || "Unknown",
+                  awayTeam: awayTeam?.team?.name || "Unknown",
+                  homeScore: homeScore,
+                  awayScore: awayScore,
+                  status: matchStatus,
+                  isLive: matchStatus === "Live",
+                  date: eventDate.toISOString(),
+                  time: eventDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+                  dateString: eventDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                };
+              });
+
+            allMatches = allMatches.concat(events);
+          }
+        }
+      } catch (error) {
+        console.error(`Error fetching ${espnSport.key}:`, error.message);
+      }
+    }
+
+    // Fallback: If ESPN API returns no games, return empty (don't use fake data)
+    // This way users see "No games" which is accurate instead of incorrect info
+    if (allMatches.length === 0) {
+      console.warn("ESPN API returned no games - returning empty data for accuracy");
+    }
+
+    // Return all matches (live, final, upcoming) or empty if none
+    if (allMatches.length === 0) {
+      return res.json({
+        success: true,
+        data: [],
+        message: "No games at the moment. Check back soon!",
+        timestamp: new Date().toISOString()
+      });
+    }
+
+    // Filter by sport if requested
+    if (sport !== "all") {
+      allMatches = allMatches.filter(m => m.sportKey === sport);
+    }
+
+    // Sort based on query parameter
+    if (sortBy === "date") {
+      allMatches.sort((a, b) => new Date(b.date) - new Date(a.date));
+    } else if (sortBy === "team") {
+      allMatches.sort((a, b) => a.homeTeam.localeCompare(b.homeTeam));
+    } else {
+      // Default: sort by status (Live first), then by date
+      allMatches.sort((a, b) => {
+        if (a.isLive !== b.isLive) return b.isLive - a.isLive;
+        return new Date(b.date) - new Date(a.date);
+      });
+    }
+
+    res.json({
+      success: true,
+      data: allMatches,
+      timestamp: new Date().toISOString()
+    });
+  } catch (error) {
+    console.error("Matches API error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Failed to fetch matches data",
+      message: error.message
+    });
+  }
+});
+
 const routes = [
   { path: "/b", file: "apps.html" },
   { path: "/a", file: "games.html" },
   { path: "/play.html", file: "games.html" },
   { path: "/c", file: "settings.html" },
   { path: "/d", file: "tabs.html" },
+  { path: "/m", file: "matches.html" },
   { path: "/", file: "index.html" },
 ];
 

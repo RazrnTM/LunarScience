@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="nwGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d9ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0099ff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="#0a0015" rx="20"/>
+  <text x="100" y="130" font-size="90" font-weight="bold" fill="url(#nwGradient)" text-anchor="middle" font-family="Arial, sans-serif">NW</text>
+  <circle cx="100" cy="100" r="95" fill="none" stroke="url(#nwGradient)" stroke-width="2" opacity="0.5"/>
+</svg>

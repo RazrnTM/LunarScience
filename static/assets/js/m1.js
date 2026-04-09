@@ -12,23 +12,13 @@ try {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Blocked Hostnames Check
-  const blockedHostnames = ["gointerstellar.app"];
-
-  if (!blockedHostnames.includes(window.location.hostname)) {
-    const script = document.createElement("script");
-    script.type = "text/javascript";
-    script.src = "//nightsclotheshazardous.com/1c/c3/8a/1cc38a6899fdf8ba4dfe779bcc54627b.js";
-    document.body.appendChild(script);
-  }
-
   const nav = document.querySelector(".f-nav");
 
   if (nav) {
     const themeId = localStorage.getItem("theme");
-    let LogoUrl = "/assets/media/favicon/main.png";
+    let LogoUrl = "/assets/media/favicon/nw.svg";
     if (themeId === "Inverted") {
-      LogoUrl = "/assets/media/favicon/main-inverted.png";
+      LogoUrl = "/assets/media/favicon/nw.svg";
     }
     const html = `
       <div id="icon-container">
@@ -37,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="f-nav-right">
         <a class="navbar-link" href="/./a"><i class="fa-solid fa-gamepad navbar-icon"></i><an>&#71;&#97;</an><an>&#109;&#101;&#115;</an></a>
         <a class="navbar-link" href="/./b"><i class="fa-solid fa-phone navbar-icon"></i><an>&#65;&#112;</an><an>&#112;&#115;</an></a>
+        <a class="navbar-link" href="/./m"><i class="fa-solid fa-trophy navbar-icon"></i><an>&#77;&#97;</an><an>&#116;&#99;&#104;</an></a>
         ${qp ? "" : '<a class="navbar-link" href="/./d"><i class="fa-solid fa-laptop navbar-icon"></i><an>&#84;&#97;</an><an>&#98;&#115;</an></a>'}
         <a class="navbar-link" href="/./c"><i class="fa-solid fa-gear navbar-icon settings-icon"></i><an>&#83;&#101;&#116;</an><an>&#116;&#105;&#110;&#103;</an></a>
       </div>`;
@@ -59,6 +50,9 @@ document.addEventListener("DOMContentLoaded", () => {
     catppuccinLatte: "/assets/css/themes/catppuccin/latte.css?v=00",
     Inverted: "/assets/css/themes/colors/inverted.css?v=00",
     sky: "/assets/css/themes/colors/sky.css?v=00",
+    light: "/assets/css/themes/colors/light.css?v=00",
+    neon: "/assets/css/themes/colors/neon.css?v=00",
+    nature: "/assets/css/themes/colors/nature.css?v=00",
   };
 
   if (themes[themeid]) {

@@ -7,176 +7,218 @@ try {
   inFrame = true;
 }
 if (!localStorage.getItem("ab")) localStorage.setItem("ab", true);
-if (!inFrame && !navigator.userAgent.includes("Firefox") && localStorage.getItem("ab") === "true") {
-  const popup = open("about:blank", "_blank");
-  setTimeout(() => {
-    if (!popup || popup.closed) {
-      alert("Please allow popups for this site. Doing so will allow us to open the site in a about:blank tab and preventing this site from showing up in your history. You can turn this off in the site settings.");
-    } else {
-      const doc = popup.document;
-      const iframe = doc.createElement("iframe");
-      const style = iframe.style;
-      const link = doc.createElement("link");
-
-      const name = localStorage.getItem("name") || "My Drive - Google Drive";
-      const icon = localStorage.getItem("icon") || "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png";
-
-      doc.title = name;
-      link.rel = "icon";
-      link.href = icon;
-
-      iframe.src = location.href;
-      style.position = "fixed";
-      style.top = style.bottom = style.left = style.right = 0;
-      style.border = style.outline = "none";
-      style.width = style.height = "100%";
-
-      doc.head.appendChild(link);
-      doc.body.appendChild(iframe);
-
-      const pLink = localStorage.getItem(encodeURI("pLink")) || getRandomUrl();
-      location.replace(pLink);
-
-      const script = doc.createElement("script");
-      script.textContent = `
-      window.onbeforeunload = function (event) {
-        const confirmationMessage = 'Leave Site?';
-        (event || window.event).returnValue = confirmationMessage;
-        return confirmationMessage;
-      };
-    `;
-      doc.head.appendChild(script);
-    }
-  }, 2000);
-}
-// Particles
+// Particles - Christmas Theme
 document.addEventListener("DOMContentLoaded", event => {
-  if (window.localStorage.getItem("Particles") === "true") {
-    const particlesConfig = {
-      particles: {
-        number: {
-          value: 200,
-          density: {
-            enable: true,
-            value_area: 600,
-          },
-        },
-        color: {
-          value: "#ffffff",
-        },
-        shape: {
-          type: "circle",
-          stroke: {
-            width: 0,
-            color: "#000000",
-          },
-          polygon: {
-            nb_sides: 5,
-          },
-          image: {
-            src: "img/github.svg",
-            width: 100,
-            height: 100,
-          },
-        },
-        opacity: {
-          value: 1,
-          random: true,
-          anim: {
-            enable: false,
-            speed: 1,
-            opacity_min: 0.1,
-            sync: false,
-          },
-        },
-        size: {
-          value: 3,
-          random: true,
-          anim: {
-            enable: false,
-            speed: 40,
-            size_min: 0.1,
-            sync: false,
-          },
-        },
-        line_linked: {
-          enable: false,
-          distance: 150,
-          color: "#ffffff",
-          opacity: 0.4,
-          width: 1,
-        },
-        move: {
+  // Set Christmas theme background
+  const style = document.createElement("style");
+  style.textContent = `
+    :root {
+      --bg-c: linear-gradient(135deg, #0a1f3e 0%, #1a2a4e 50%, #0d2a47 100%);
+    }
+    #particles-js {
+      background: linear-gradient(135deg, #0a1f3e 0%, #1a2a4e 50%, #0d2a47 100%) !important;
+    }
+  `;
+  document.head.appendChild(style);
+  const particlesConfig = {
+    particles: {
+      number: {
+        value: 150,
+        density: {
           enable: true,
-          speed: 2,
-          direction: "bottom",
-          random: true,
-          straight: false,
-          out_mode: "out",
-          bounce: false,
-          attract: {
-            enable: false,
-            rotateX: 600,
-            rotateY: 1200,
-          },
+          value_area: 800,
         },
       },
-      interactivity: {
-        detect_on: "canvas",
-        events: {
-          onhover: {
-            enable: true,
-            mode: "repulse",
-          },
-          onclick: {
-            enable: false,
-            mode: "push",
-          },
-          resize: true,
+      color: {
+        value: "#ffffff",
+      },
+      shape: {
+        type: "circle",
+        stroke: {
+          width: 0,
+          color: "#000000",
         },
-        modes: {
-          grab: {
-            distance: 400,
-            line_linked: {
-              opacity: 1,
-            },
-          },
-          bubble: {
-            distance: 400,
-            size: 40,
-            duration: 2,
-            opacity: 8,
-            speed: 3,
-          },
-          repulse: {
-            distance: 40,
-            duration: 0.4,
-          },
-          push: {
-            particles_nb: 4,
-          },
-          remove: {
-            particles_nb: 2,
-          },
+        polygon: {
+          nb_sides: 5,
+        },
+        image: {
+          src: "img/github.svg",
+          width: 100,
+          height: 100,
         },
       },
-      retina_detect: true,
-    };
-    particlesJS("particles-js", particlesConfig);
-  }
+      opacity: {
+        value: 0.8,
+        random: true,
+        anim: {
+          enable: true,
+          speed: 0.5,
+          opacity_min: 0.3,
+          sync: false,
+        },
+      },
+      size: {
+        value: 5,
+        random: true,
+        anim: {
+          enable: false,
+          speed: 40,
+          size_min: 2,
+          sync: false,
+        },
+      },
+      line_linked: {
+        enable: false,
+        distance: 150,
+        color: "#ffffff",
+        opacity: 0.4,
+        width: 1,
+      },
+      move: {
+        enable: true,
+        speed: 1.5,
+        direction: "bottom",
+        random: true,
+        straight: false,
+        out_mode: "out",
+        bounce: false,
+        attract: {
+          enable: false,
+          rotateX: 600,
+          rotateY: 1200,
+        },
+      },
+    },
+    interactivity: {
+      detect_on: "canvas",
+      events: {
+        onhover: {
+          enable: false,
+          mode: "repulse",
+        },
+        onclick: {
+          enable: false,
+          mode: "push",
+        },
+        resize: true,
+      },
+      modes: {
+        grab: {
+          distance: 400,
+          line_linked: {
+            opacity: 1,
+          },
+        },
+        bubble: {
+          distance: 400,
+          size: 40,
+          duration: 2,
+          opacity: 8,
+          speed: 3,
+        },
+        repulse: {
+          distance: 40,
+          duration: 0.4,
+        },
+        push: {
+          particles_nb: 4,
+        },
+        remove: {
+          particles_nb: 2,
+        },
+      },
+    },
+    retina_detect: true,
+  };
+  particlesJS("particles-js", particlesConfig);
+
+  // Christmas Lights
+  createChristmasLights();
+
+  // Santa Sleigh Animation
+  setInterval(() => {
+    createSantaSleigh();
+  }, 300000); // 5 minutes
+
+  // Create Santa on load after a delay
+  setTimeout(() => {
+    createSantaSleigh();
+  }, 10000);
 });
+
+function createChristmasLights() {
+  const container = document.createElement("div");
+  container.className = "christmas-lights-container";
+
+  const colors = ["light-red", "light-green", "light-gold", "light-white"];
+
+  // Create lights scattered across the top and sides
+  for (let i = 0; i < 40; i++) {
+    const light = document.createElement("div");
+    light.className = `christmas-light ${colors[Math.floor(Math.random() * colors.length)]}`;
+
+    const randomTop = Math.random() * 30 + "%";
+    const randomLeft = Math.random() * 100 + "%";
+    const randomDelay = Math.random() * 1.5 + "s";
+
+    light.style.top = randomTop;
+    light.style.left = randomLeft;
+    light.style.animationDelay = randomDelay;
+
+    container.appendChild(light);
+  }
+
+  document.body.appendChild(container);
+}
+
+function createSantaSleigh() {
+  // Remove existing sleigh if any
+  const existingSleigh = document.querySelector(".santa-sleigh");
+  if (existingSleigh) {
+    existingSleigh.remove();
+  }
+
+  const sleigh = document.createElement("div");
+  sleigh.className = "santa-sleigh";
+
+  sleigh.innerHTML = `
+    <div class="santa-container">
+      <div class="santa-body">
+        <div class="santa-head">
+          <div class="santa-hat">
+            <span style="display: none;"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reindeer">
+        <div class="reindeer-head">
+          <div class="reindeer-antler reindeer-antler-left"></div>
+          <div class="reindeer-antler reindeer-antler-right"></div>
+        </div>
+      </div>
+      <div class="sleigh"></div>
+    </div>
+  `;
+
+  document.body.appendChild(sleigh);
+
+  // Remove sleigh after animation completes
+  setTimeout(() => {
+    sleigh.remove();
+  }, 8000);
+}
 // Splash texts
 const SplashT = [
-  "Over 8 Million Users since 2023",
-  "Fastest growing proxy server",
-  "Made by xBubbo",
-  "Check out discord.gg/interstellar :)",
-  "Thanks for using the site",
-  "Follow us on Tiktok (@useinterstellar)",
-  "Subscribe to us on YouTube (@unblocking)",
-  "Subscribe to my Youtube (@xbubbo)",
+  "Welcome to Novaworks",
+  "Your ultimate proxy server",
+  "Unblock websites seamlessly",
+  "Check out our community",
+  "Thanks for using Novaworks",
+  "Fast and secure browsing",
   "Check out the settings page",
-  "Check out our Patreon (https://www.patreon.com/gointerstellar)",
+  "Stay anonymous online",
+  "Browse freely with Novaworks",
+  "Your privacy matters",
 ];
 
 let SplashI = Math.floor(Math.random() * SplashT.length);
